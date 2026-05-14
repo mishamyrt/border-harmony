@@ -359,13 +359,18 @@ h1 span,
 }
 
 .radius-label-outer {
-    left: -64px;
-    top: -7px;
+    left: calc(-64px + var(--outer-guide-x));
+    top: calc(-7px + var(--outer-guide-y));
 }
 
 .radius-label-inner {
-    left: calc(105px + var(--ring) - var(--default-ring));
-    top: calc(99px + var(--ring) - var(--default-ring));
+    left: calc(
+        105px + var(--ring) - var(--default-ring) +
+            var(--inner-guide-offset)
+    );
+    top: calc(
+        99px + var(--ring) - var(--default-ring) + var(--inner-guide-offset)
+    );
 }
 
 .padding-label {
@@ -479,8 +484,14 @@ h1 span,
     }
 
     .radius-label-inner {
-        left: calc(105px + var(--ring) - var(--default-ring));
-        top: calc(99px + var(--ring) - var(--default-ring));
+        left: calc(
+            105px + var(--ring) - var(--default-ring) +
+                var(--inner-guide-offset)
+        );
+        top: calc(
+            99px + var(--ring) - var(--default-ring) +
+                var(--inner-guide-offset)
+        );
     }
 }
 

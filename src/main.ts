@@ -2,6 +2,9 @@ import "./style.css";
 
 type Method = "Align" | "Metric" | "Optical";
 
+const MAX_VALUE = 40;
+const MAX_OUTER_RADIUS = 45;
+
 const state = {
   outer: 12,
   padding: 2,
@@ -38,10 +41,10 @@ const paddingMarkRight = document.querySelector<HTMLElement>(
   ".padding-mark-right",
 )!;
 
-function clampInputValue(input: HTMLInputElement): number {
+function clampInputValue(input: HTMLInputElement, max = MAX_VALUE): number {
   const value = Number(input.value);
   if (!Number.isFinite(value)) return 0;
-  return Math.min(99, Math.max(0, Math.round(value)));
+  return Math.min(max, Math.max(0, Math.round(value)));
 }
 
 function getDiagramScale(): number {
@@ -90,7 +93,7 @@ function render() {
 }
 
 outerInput.addEventListener("input", () => {
-  state.outer = clampInputValue(outerInput);
+  state.outer = clampInputValue(outerInput, MAX_OUTER_RADIUS);
   render();
 });
 
@@ -118,6 +121,7 @@ function setupDrag(
   el: HTMLElement,
   getStartValue: () => number,
   onUpdate: (value: number) => void,
+  max = MAX_VALUE,
 ) {
   let startX = 0;
   let startValue = 0;
@@ -126,7 +130,7 @@ function setupDrag(
   const onMove = (e: PointerEvent) => {
     const dx = (e.clientX - startX) / scale;
     const newValue = Math.min(
-      99,
+      max,
       Math.max(0, Math.round(startValue + dx / 10.333)),
     );
     if (newValue !== getStartValue()) {
@@ -158,7 +162,7 @@ function setupDrag(
     else if (e.key === "ArrowLeft" || e.key === "ArrowDown") delta = -1;
     if (delta !== 0) {
       e.preventDefault();
-      const newValue = Math.min(99, Math.max(0, getStartValue() + delta));
+      const newValue = Math.min(max, Math.max(0, getStartValue() + delta));
       onUpdate(newValue);
       el.setAttribute("aria-valuenow", newValue.toString());
     }
@@ -172,6 +176,7 @@ setupDrag(
     state.outer = v;
     render();
   },
+  MAX_OUTER_RADIUS,
 );
 
 setupDrag(
@@ -181,6 +186,7 @@ setupDrag(
     state.outer = v;
     render();
   },
+  MAX_OUTER_RADIUS,
 );
 
 setupDrag(
