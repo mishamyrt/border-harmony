@@ -210,6 +210,15 @@ h1 span,
     line-height: 1.452;
 }
 
+.credit a {
+    color: var(--muted);
+    border-bottom: 1px solid transparent;
+}
+
+.credit a:hover {
+    color: var(--text);
+}
+
 .diagram {
     --scale: var(--diagram-scale);
     --shape-w: 892px;
@@ -227,10 +236,7 @@ h1 span,
     --outer-guide-x: max(0px, calc(var(--outer-radius) * 0.292893 - 72px));
     --outer-guide-y: max(0px, calc(var(--outer-radius) * 0.292893 - 59px));
     --inner-guide-size: 74px;
-    --inner-guide-offset: max(
-        0px,
-        calc(var(--inner-radius) * 0.292893 - 37px)
-    );
+    --inner-guide-offset: max(0px, calc(var(--inner-radius) * 0.292893 - 37px));
     --ring: calc(var(--padding-value) * var(--diagram-scaling-ratio));
     --default-ring: 20.666px;
 
@@ -365,8 +371,7 @@ h1 span,
 
 .radius-label-inner {
     left: calc(
-        105px + var(--ring) - var(--default-ring) +
-            var(--inner-guide-offset)
+        105px + var(--ring) - var(--default-ring) + var(--inner-guide-offset)
     );
     top: calc(
         99px + var(--ring) - var(--default-ring) + var(--inner-guide-offset)
@@ -489,8 +494,7 @@ h1 span,
                 var(--inner-guide-offset)
         );
         top: calc(
-            99px + var(--ring) - var(--default-ring) +
-                var(--inner-guide-offset)
+            99px + var(--ring) - var(--default-ring) + var(--inner-guide-offset)
         );
     }
 }
