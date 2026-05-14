@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Border Harmony</title>
+    </head>
+    <body>
+        <div id="app">
+            <main class="page" aria-labelledby="page-title">
+                <section class="intro" aria-label="Border radius calculator">
+                    <div class="copy">
+                        <h1 id="page-title">Border <span>Harmony</span></h1>
+                        <p class="lede">
+                            There are simple formulas that allow you to get
+                            harmonious border radiuses that do not conflict with
+                            each other.
+                            <span
+                                >Using them you can improve the user
+                                interface.</span
+                            >
+                        </p>
+                    </div>
+
+                    <form class="controls" aria-label="Radius controls">
+                        <label class="control-row">
+                            <span>Outer</span>
+                            <input
+                                id="outer"
+                                class="value-input"
+                                type="number"
+                                min="0"
+                                max="99"
+                                value="12"
+                                inputmode="numeric"
+                                aria-label="Outer radius"
+                            />
+                        </label>
+
+                        <label class="control-row">
+                            <span>Padding</span>
+                            <input
+                                id="padding"
+                                class="value-input"
+                                type="number"
+                                min="0"
+                                max="99"
+                                value="2"
+                                inputmode="numeric"
+                                aria-label="Padding"
+                            />
+                        </label>
+
+                        <div class="control-row method-row">
+                            <span>Method</span>
+                            <div
+                                class="segments"
+                                role="radiogroup"
+                                aria-label="Method"
+                            >
+                                <button
+                                    class="segment"
+                                    type="button"
+                                    role="radio"
+                                    aria-checked="false"
+                                    data-method="Align"
+                                >
+                                    Align
+                                </button>
+                                <button
+                                    class="segment is-active"
+                                    type="button"
+                                    role="radio"
+                                    aria-checked="true"
+                                    data-method="Metric"
+                                >
+                                    Metric
+                                </button>
+                                <button
+                                    class="segment"
+                                    type="button"
+                                    role="radio"
+                                    aria-checked="false"
+                                    data-method="Optical"
+                                >
+                                    Optical
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <dl class="result" aria-live="polite">
+                        <div>
+                            <dt>Formula</dt>
+                            <dd id="formula">Inner = Outer - Padding</dd>
+                        </div>
+                        <div>
+                            <dt>Inner</dt>
+                            <dd id="inner-value">10</dd>
+                        </div>
+                    </dl>
+
+                    <p class="credit">Designed by Misha in 2024</p>
+                </section>
+
+                <section class="diagram" aria-label="Border radius example">
+                    <div class="radius-label radius-label-outer">
+                        <span id="outer-label">12px</span>
+                    </div>
+                    <div class="radius-label radius-label-inner">
+                        <span id="inner-label">10px</span>
+                    </div>
+                    <div class="padding-label">
+                        <span id="padding-label">2px</span>
+                    </div>
+
+                    <div
+                        class="corner-guide outer-guide"
+                        role="slider"
+                        tabindex="0"
+                        aria-label="Outer radius"
+                        aria-valuemin="0"
+                        aria-valuemax="99"
+                        aria-valuenow="12"
+                    ></div>
+                    <div
+                        class="corner-guide inner-guide"
+                        role="slider"
+                        tabindex="0"
+                        aria-label="Inner radius"
+                        aria-valuemin="0"
+                        aria-valuemax="99"
+                        aria-valuenow="10"
+                    ></div>
+                    <div
+                        class="padding-mark padding-mark-left"
+                        aria-hidden="true"
+                    ></div>
+                    <div
+                        class="padding-mark padding-mark-right"
+                        role="slider"
+                        tabindex="0"
+                        aria-label="Padding"
+                        aria-valuemin="0"
+                        aria-valuemax="99"
+                        aria-valuenow="2"
+                    ></div>
+
+                    <div class="shape" aria-hidden="true">
+                        <div class="shape-inner"></div>
+                    </div>
+                </section>
+            </main>
+        </div>
+        <script type="module" src="/src/main.ts"></script>
+    </body>
+</html>
