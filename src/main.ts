@@ -64,6 +64,8 @@ function render() {
 
   outerInput.value = state.outer.toString();
   paddingInput.value = state.padding.toString();
+  outerGuide.setAttribute("aria-valuenow", state.outer.toString());
+  innerGuide.setAttribute("aria-valuenow", inner.toString());
 
   switch (state.method) {
     case "Align":
